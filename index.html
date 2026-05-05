@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transfer Planner</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #5a5a5a;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        p {
+            color: #6b6b6b;
+            font-size: 16px;
+        }
+
+        label {
+            color: #6b6b6b;
+            font-size: 16px;
+        }
+
+        select {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #c0c0c0;
+            background-color: #fff;
+            color: #5a5a5a;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        select:hover {
+            background-color: #fafafa;
+            border-color: #a8a8a8;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: #fff;
+            margin-top: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        th, td {
+            border: none;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #8b8b8b;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        td {
+            color: #5a5a5a;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fafafa;
+        }
+
+        button {
+            padding: 12px 30px;
+            background-color: #8b8b8b;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #7a7a7a;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Academic Transfer Planner</h1>
+
+    <p><strong>Current Program:</strong> Computer Science</p>
+    <label for="programSelect"><strong>Select Target Program:</strong></label>
+<br><br>
+
+<select id="programSelect">
+    <option value="Computer Engineering">Computer Engineering</option>
+    <option value="Civil Engineering">Civil Engineering</option>
+    <option value="Electrical and Electronics Engineering">Electrical and Electronics Engineering</option>
+</select>
+
+    <table id="courseTable">
+        <tr>
+            <th>Course</th>
+            <th>Passed</th>
+        </tr>
+    </table>
+
+    <br><br>
+
+<button onclick="transferCourses()">Transfer</button>
+
+<br><br>
+
+<table id="equivalencyTable">
+    <tr>
+        <th>Your Completed Course</th>
+        <th>Equivalent Course</th>
+    </tr>
+</table>
+
+    <script>
+    const courses = [
+        { name: "Academic Techniques (ENG)", passed: "Yes" },
+        { name: "Basics of Physics I (including Lab) (ENG)", passed: "Yes" },
+        { name: "Basics of Physics II (ENG)", passed: "Yes" },
+        { name: "Calculus I (ENG)", passed: "Yes" },
+        { name: "Calculus II (ENG)", passed: "Yes" },
+        { name: "Calculus III (ENG)", passed: "Yes" },
+        { name: "English Language Course C1-1 (ENG)", passed: "Yes" },
+        { name: "English Language Course C1-2 (ENG)", passed: "Yes" },
+        { name: "Introduction to Linear Algebra (ENG)", passed: "Yes" },
+        { name: "Introduction to Modern Thought I (ENG)", passed: "Yes" },
+        { name: "AWS Cloud Practitioner (ENG)", passed: "Yes" },
+        { name: "Algorithms and Data Structures (ENG)", passed: "Yes" },
+        { name: "Computational and Statistical Methods (ENG)", passed: "Yes" },
+        { name: "Computer Organization (ENG)", passed: "Yes" },
+        { name: "Computer and Data Networks (ENG)", passed: "Yes" },
+        { name: "Cyberlaw and Ethics (ENG)", passed: "Yes" },
+        { name: "Databases and Information Systems (ENG)", passed: "No" },
+        { name: "Design Patterns (ENG)", passed: "No" },
+        { name: "Distributed and Parallel Computing (ENG)", passed: "No" },
+        { name: "Drones (ENG)", passed: "Yes" },
+        { name: "Elements of Computational Complexity (ENG)", passed: "Yes" },
+        { name: "Introduction to Artificial Intelligence (ENG)", passed: "No" },
+        { name: "Introduction to Cyber Security (ENG)", passed: "Yes" },
+        { name: "Introduction to Operating Systems (ENG)", passed: "Yes" },
+        { name: "Introduction to Programming (ENG)", passed: "Yes" },
+        { name: "Introduction to machine learning (ENG)", passed: "No" },
+        { name: "Mathematical Foundation of Computing (ENG)", passed: "Yes" },
+        { name: "Object Oriented Programming (ENG)", passed: "Yes" },
+        { name: "Principles of Numerical Methods (ENG)", passed: "Yes" },
+        { name: "Programming Languages (ENG)", passed: "Yes" },
+
+        { name: "Nand2Tetris", passed: "Yes" },
+        { name: "Unix/Linux System Administration", passed: "Yes" },
+        { name: "Web Programming", passed: "Yes" },
+        { name: "Principles of Bioinformatics", passed: "Yes" },
+        { name: "Introduction to Information Theory", passed: "Yes" }
+    ];
+
+        const table = document.getElementById("courseTable");
+
+        courses.forEach(course => {
+            let row = table.insertRow();
+
+            let cell1 = row.insertCell(0);
+            let cell2 = row.insertCell(1);
+
+            cell1.innerText = course.name;
+            cell2.innerText = course.passed;
+        });
+
+        function transferCourses() {
+    const selectedProgram = document.getElementById("programSelect").value;
+    const equivalencyTable = document.getElementById("equivalencyTable");
+
+    while (equivalencyTable.rows.length > 1) {
+        equivalencyTable.deleteRow(1);
+    }
+
+    courses.forEach(course => {
+        if (course.passed === "Yes") {
+            let equivalent = "N/A";
+
+            if (selectedProgram === "Computer Engineering") {
+                if (course.name.includes("Academic Techniques")) equivalent = "Academic Techniques";
+                else if (course.name.includes("Modern Thought")) equivalent = "Introduction to Modern Thought I";
+                else if (course.name.includes("English")) equivalent = "Practical Course of English Language";
+                else if (course.name.includes("Programming")) equivalent = "Introduction to Programming";
+                else if (course.name.includes("Object Oriented")) equivalent = "Procedural Programming with C";
+                else if (course.name.includes("Algorithms")) equivalent = "Algorithms and Data Structures";
+                else if (course.name.includes("Networks")) equivalent = "Computer and Data Networks";
+                else if (course.name.includes("Operating Systems")) equivalent = "Introduction to Operating Systems";
+                else if (course.name.includes("Cyber Security")) equivalent = "Introduction to Cybersecurity";
+                else if (course.name.includes("Cyberlaw")) equivalent = "Cyber Law and Ethics";
+                else if (course.name.includes("Physics")) equivalent = "Basics of Physics I/II";
+                else if (course.name.includes("Calculus")) equivalent = "Calculus I/II/III";
+                else if (course.name.includes("Linear Algebra")) equivalent = "Introduction to Linear Algebra";
+                else if (course.name.includes("Computer Organization")) equivalent = "Computer Organization";
+                else if (course.name.includes("Computational")) equivalent = "Computational and Statistical Methods";
+                else if (course.name.includes("Numerical Methods")) equivalent = "Principles of Numerical Methods";
+                else if (course.name.includes("Drones")) equivalent = "Drone";
+                else if (course.name.includes("Programming Languages")) equivalent = "Programming Languages";
+                else if (course.name.includes("Information Theory")) equivalent = "N/A";
+            }
+
+            else if (selectedProgram === "Civil Engineering") {
+                if (course.name.includes("Academic Techniques")) equivalent = "Academic Techniques";
+                else if (course.name.includes("Modern Thought")) equivalent = "Introduction to Modern Thought I";
+                else if (course.name.includes("English")) equivalent = "Practical Course of English Language";
+                else if (course.name.includes("Programming")) equivalent = "Introduction to Programming";
+                else if (course.name.includes("Physics")) equivalent = "Basics of Physics I/II";
+                else if (course.name.includes("Calculus")) equivalent = "Calculus I/II/III";
+                else if (course.name.includes("Computational")) equivalent = "Probability and Statistics";
+                else if (course.name.includes("Numerical Methods")) equivalent = "Numerical Analysis";
+                else if (course.name.includes("Drones")) equivalent = "Applied Drone Photogrammetry";
+            }
+
+            else if (selectedProgram === "Electrical and Electronics Engineering") {
+                if (course.name.includes("Academic Techniques")) equivalent = "Academic Techniques";
+                else if (course.name.includes("Modern Thought")) equivalent = "Introduction to Modern Thought I";
+                else if (course.name.includes("English")) equivalent = "Practical Course of English Language";
+                else if (course.name.includes("Programming")) equivalent = "Programming / Embedded Systems";
+                else if (course.name.includes("Physics")) equivalent = "Basics of Physics I/II";
+                else if (course.name.includes("Calculus")) equivalent = "Calculus I/II/III";
+                else if (course.name.includes("Linear Algebra")) equivalent = "Introduction to Linear Algebra";
+                else if (course.name.includes("Computer Organization")) equivalent = "Digital Circuits";
+                else if (course.name.includes("Networks")) equivalent = "Circuit Analysis / Communication Systems";
+                else if (course.name.includes("Computational")) equivalent = "Computational and Statistical Methods";
+                else if (course.name.includes("Numerical Methods")) equivalent = "Principles of Numerical Methods";
+                else if (course.name.includes("Drones")) equivalent = "Drone";
+            }
+
+            let row = equivalencyTable.insertRow();
+            let cell1 = row.insertCell(0);
+            let cell2 = row.insertCell(1);
+
+            cell1.innerText = course.name;
+            cell2.innerText = equivalent;
+        }
+    });
+}
+
+    </script>
+
+</body>
+</html>
