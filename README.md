@@ -37,7 +37,8 @@ Each target program has its own mapping logic:
 
 - **Computer Engineering** focuses on programming, systems, and data-related courses
 - **Civil Engineering** focuses on physics, mathematics, and engineering basics
-- **Electrical Engineering** focuses on circuits, systems, and hardware-related topics
+
+- **Electrical and Electronics Engineering** focuses on circuits, systems, and hardware-related topics
 
 If no reasonable match is found, the system assigns:
 
